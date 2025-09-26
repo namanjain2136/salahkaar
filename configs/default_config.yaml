@@ -1,0 +1,202 @@
+# SALAHKAAR Default Configuration
+# Comprehensive configuration for structural uncertainty analysis
+
+# General settings
+experiment_name: "salahkaar_analysis"
+random_seed: 42
+log_level: "INFO"
+
+# Directories
+experiment_dir: "experiments/"
+cache_dir: "data/cache/"
+
+# Symbols to analyze
+symbols:
+  - "SPY"  # S&P 500 ETF
+  - "QQQ"  # NASDAQ ETF
+  # - "IWM"  # Russell 2000 ETF (uncomment for additional analysis)
+
+# Data configuration
+data:
+  start_date: "2020-01-01"
+  end_date: "2024-01-01"
+  include_indices: true
+  cache_data: true
+  
+  # Technical indicators to compute
+  technical_indicators:
+    - "SMA_20"      # 20-day Simple Moving Average
+    - "EMA_50"      # 50-day Exponential Moving Average
+    - "RSI_14"      # 14-day Relative Strength Index
+    - "MACD"        # Moving Average Convergence Divergence
+    - "BB_BANDS"    # Bollinger Bands
+    - "VOLUME_SMA"  # Volume Simple Moving Average
+    - "ATR"         # Average True Range
+
+# Model configuration
+model:
+  # Target and features
+  target_column: "next_return"  # Column to predict
+  feature_columns: null  # null means auto-select from technical indicators
+  scaling: "standard"  # standard, minmax, robust, or null
+  
+  # Data splits
+  train_split: 0.7
+  val_split: 0.15
+  # test_split: 0.15 (remaining)
+  
+  # Multi-scale analysis
+  time_scales: [1, 5, 22, 66]  # 1-day, 1-week, 1-month, 3-month
+  
+  # Genetic Programming parameters
+  population_size: 100
+  n_generations: 50
+  ensemble_size: 20
+  
+  # GP operators
+  function_set:
+    - "add"
+    - "sub" 
+    - "mul"
+    - "protected_div"
+    - "sin"
+    - "cos"
+    - "exp"
+    - "log"
+  
+  # Complexity control
+  max_depth: 6
+  min_depth: 2
+  complexity_penalty: 0.01
+  
+  # Selection and evolution
+  tournament_size: 3
+  crossover_prob: 0.7
+  mutation_prob: 0.15
+  elitism_ratio: 0.1
+
+# Regime analysis configuration
+regime_analysis:
+  enabled: true
+  n_regimes: 3  # Number of market regimes to detect
+  
+  # Hidden Markov Model parameters
+  hmm_covariance_type: "full"
+  hmm_n_iter: 100
+  hmm_convergence_tol: 1e-6
+  
+  # Market indicators for regime detection
+  regime_indicators:
+    - "price_return"
+    - "volume_change"
+    - "volatility"
+    - "rsi"
+    - "macd"
+
+# Bayesian Model Averaging configuration
+bayesian_averaging:
+  enabled: true
+  
+  # Likelihood computation
+  likelihood_method: "gaussian"  # gaussian, laplace, student_t
+  noise_variance: "auto"  # auto or specific value
+  
+  # Prior parameters
+  prior_type: "uniform"  # uniform, exponential
+  prior_strength: 1.0
+  
+  # Online learning
+  online_learning: false
+  forgetting_factor: 0.95
+
+# Uncertainty quantification
+uncertainty:
+  # Confidence levels for intervals
+  confidence_levels: [0.68, 0.90, 0.95]
+  
+  # Calibration assessment
+  n_bins: 10
+  bootstrap_samples: 1000
+  
+  # Conformal prediction
+  conformal_prediction: true
+  conformal_alpha: 0.1  # 90% prediction intervals
+
+# Evaluation configuration
+evaluation:
+  # Baseline models
+  baselines:
+    - "random_walk"
+    - "mean_reversion"
+    - "linear_regression"
+    - "svm"
+  
+  # Statistical testing
+  statistical_tests: true
+  significance_level: 0.05
+  
+  # Performance metrics
+  metrics:
+    - "rmse"
+    - "mae"
+    - "r2"
+    - "directional_accuracy"
+    - "sharpe_ratio"
+    - "max_drawdown"
+
+# Visualization configuration
+visualization:
+  enabled: true
+  plot_style: "seaborn"
+  color_palette: "husl"
+  
+  # Figure settings
+  figure_size: [12, 8]
+  dpi: 300
+  font_size: 12
+  
+  # Interactive plots
+  interactive: true
+  
+  # Plot types to generate
+  plots:
+    - "multiscale_analysis"
+    - "uncertainty_calibration"
+    - "regime_analysis"
+    - "prediction_intervals"
+    - "performance_comparison"
+    - "structural_uncertainty"
+
+# Reproducibility settings
+reproducibility:
+  save_models: true
+  save_predictions: true
+  save_plots: true
+  save_config: true
+  
+  # Environment tracking
+  track_environment: true
+  save_requirements: true
+  
+  # Git integration (if available)
+  track_git_info: true
+
+# Computational resources
+computing:
+  # Parallel processing
+  n_jobs: -1  # -1 for all available cores
+  
+  # Memory management
+  max_memory_usage: "80%"  # Percentage of available RAM
+  
+  # Caching
+  enable_caching: true
+  cache_compression: true
+
+# Logging configuration
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  save_to_file: true
+  max_file_size: "10MB"
+  backup_count: 5
